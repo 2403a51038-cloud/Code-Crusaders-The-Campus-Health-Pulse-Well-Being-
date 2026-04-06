@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Campus Health Pulse</title>
+
+<style>
+body {font-family: Arial; background:#f4f6f9; text-align:center;}
+input{padding:10px;margin:5px;width:220px;}
+button{padding:10px;margin:5px;background:#007bff;color:white;border:none;}
+.card{background:white;padding:20px;margin:20px auto;width:300px;border-radius:10px;}
+.danger{background:red;}
+</style>
+
+</head>
+<body>
+
+<!-- MAIN PAGE -->
+<div id="main">
+<h2>Campus Health Pulse</h2>
+<p>Choose your role:</p>
+<button onclick="showPage('student-login')">Student</button>
+<button onclick="showPage('counselor-login')">Counselor</button>
+</div>
+
+<!-- STUDENT DASHBOARD -->
+<div id="dashboard">
+
+<h2>Student Dashboard</h2>
+<p>Welcome to the student dashboard.</p>
+
+<div class="card">
+<h3>Pulse Mood Detection</h3>
+<input id="pulse" placeholder="Enter Pulse"><br>
+<button onclick="checkin()">Check</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h3>🚨 Panic</h3>
+<button class="danger" onclick="panic()">PANIC</button>
+</div>
+
+<div class="card">
+<h3>💬 Chat</h3>
+<input id="chatmsg">
+<button onclick="sendMsg()">Send</button>
+<div id="chatBox"></div>
+</div>
+
+<div class="card">
+<h3>📅 Appointment</h3>
+<button onclick="book()">Book</button>
+</div>
+
+<div class="card">
+<h3>🧘 Safe Spaces</h3>
+<button onclick="loadSpaces()">Show</button>
+<ul id="spaces"></ul>
+</div>
+
+<button onclick="logout()">Logout</button>
+</div>
+
+<!-- COUNSELOR DASHBOARD -->
+<div id="counselor-dashboard">
+
+<h2>🩺 Counselor Dashboard</h2>
+<p>Welcome to the counselor dashboard.</p>
+
+<div class="card">
+<h3>High Risk</h3>
+<button onclick="loadHighRisk()">Load</button>
+<div id="highRisk"></div>
+</div>
+
+<div class="card">
+<h3>Emergencies</h3>
+<button onclick="loadEmergency()">Load</button>
+<div id="emergencyBox"></div>
+</div>
+
+<div class="card">
+<h3>All Moods</h3>
+<button onclick="loadAllMoods()">Load</button>
+<div id="allMoods"></div>
+</div>
+
+<div class="card">
+<h3>Live Chat</h3>
+<div id="adminChat"></div>
+</div>
+
+<button onclick="logoutCounselor()">Logout</button>
+
+</div>
+
+<!-- STUDENT LOGIN -->
+<div id="student-login">
+<h2>Student Login</h2>
+<input id="student-login-email" placeholder="Student Email"><br>
+<input id="student-login-password" type="password" placeholder="Password"><br>
+<button onclick="loginStudent()">Login</button>
+<p id="student-login-msg"></p>
+<p><a href="#" onclick="showPage('student-register')">Register as Student</a></p>
+<p><a href="#" onclick="showPage('main')">Back</a></p>
+</div>
+
+<!-- STUDENT REGISTER -->
+<div id="student-register">
+<h2>Student Registration</h2>
+<input id="student-register-email" placeholder="Student Email"><br>
+<input id="student-register-password" type="password" placeholder="Password"><br>
+<button onclick="registerStudent()">Register</button>
+<p id="student-register-msg"></p>
+<p><a href="#" onclick="showPage('student-login')">Login as Student</a></p>
+<p><a href="#" onclick="showPage('main')">Back</a></p>
+</div>
+
+<!-- COUNSELOR LOGIN -->
+<div id="counselor-login">
+<h2>Counselor Login</h2>
+<input id="counselor-login-email" placeholder="Counselor Email"><br>
+<input id="counselor-login-password" type="password" placeholder="Password"><br>
+<button onclick="loginCounselor()">Login</button>
+<p id="counselor-login-msg"></p>
+<p><a href="#" onclick="showPage('counselor-register')">Register as Counselor</a></p>
+<p><a href="#" onclick="showPage('main')">Back</a></p>
+</div>
+
+<!-- COUNSELOR REGISTER -->
+<div id="counselor-register">
+<h2>Counselor Registration</h2>
+<input id="counselor-register-email" placeholder="Counselor Email"><br>
+<input id="counselor-register-password" type="password" placeholder="Password"><br>
+<button onclick="registerCounselor()">Register</button>
+<p id="counselor-register-msg"></p>
+<p><a href="#" onclick="showPage('counselor-login')">Login as Counselor</a></p>
+<p><a href="#" onclick="showPage('main')">Back</a></p>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
